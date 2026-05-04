@@ -1,0 +1,1 @@
+Top-down illustrated 16:10 World War I educational game map background; no text, no labels, no UI; Europe/Ottoman fronts with route paths and pictorial historical hints. Generated with built-in image_gen, then cropped/resized to 960x600.

@@ -1,0 +1,11 @@
+# Vercel'e gönderilmesin
+node_modules/
+intro/
+temporary screenshots/
+serve.mjs
+screenshot.mjs
+screenshot-dialog.mjs
+screenshot-canvas.mjs
+screenshot-full.mjs
+*.log
+.DS_Store

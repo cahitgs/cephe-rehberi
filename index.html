@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cephe Rehberi: 1914-1918 — Saha Sevkiyatı</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="classified-bar" role="banner">
+      <span><span class="dot"></span>Saha Sevkiyatı / Field Dispatch · No. 1914-VII</span>
+      <span class="middle">Sınıflandırma · Eğitim Materyali</span>
+      <button id="audioToggle" class="audio-toggle" data-on="false" type="button" aria-pressed="false" title="Atmosferik sesi aç / kapat">
+        <span class="audio-state">Ses · Kapalı</span>
+      </button>
+    </div>
+
+    <main class="game-shell">
+      <section class="play-column" aria-label="Oyun alanı">
+        <header class="masthead">
+          <div class="masthead-rule top"></div>
+          <div class="masthead-motto">
+            <span>Tarafsızlık · Tanıklık · Tarih</span>
+            <span>Sabah Baskısı</span>
+          </div>
+          <div class="masthead-rule mid"></div>
+
+          <div class="masthead-title-row">
+            <span class="orn">❦</span>
+            <h1 class="dossier-title">Cephe<span class="ampersand">&amp;</span><em>Rehberi</em></h1>
+            <span class="orn">❦</span>
+          </div>
+
+          <p class="masthead-byline">
+            — Saha tarihçisinin günlüğünden · Dokuz cephe, bir savaş, çoğul anlatılar —
+          </p>
+
+          <div class="masthead-rule bottom"></div>
+          <div class="masthead-strip">
+            <span><strong>Cilt I</strong></span>
+            <span><strong>No. IX</strong></span>
+            <span>1914 — 1918</span>
+            <span class="motto-mark">Saha Sevkiyatı</span>
+            <span>Tasnif · Eğitim</span>
+            <span class="counter-cell">
+              Tamamlanan: <strong id="visitedCount">0 / 9</strong>
+            </span>
+          </div>
+          <div class="masthead-rule bottom-thin"></div>
+        </header>
+
+        <div class="canvas-frame">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+
+          <div class="canvas-meta">
+            <span>Kuzey ↑ · Ölçek 1 : 4 200 000</span>
+            <span class="stamp-mark">▣ ARŞİV — TASNİF · 1914</span>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="gameCanvas" width="960" height="600" aria-label="Birinci Dünya Savaşı eğitici haritası"></canvas>
+            <div id="toast" class="toast" aria-live="polite"></div>
+          </div>
+
+          <figcaption class="photo-caption">
+            <strong>Şek. 1.</strong> İtilaf ve Merkez Devletleri arasındaki çatışma sahası — Anadolu merkezde, Kafkasya doğuda, Süveyş ve Filistin güneyde. <em>Saha Sevkiyatı arşivinden, dokuz vakanın işaretlendiği gözlem haritası.</em>
+          </figcaption>
+        </div>
+
+        <div class="touch-controls" aria-label="Dokunmatik hareket kontrolleri">
+          <div class="dpad">
+            <button class="icon-button spacer" aria-hidden="true" tabindex="-1"></button>
+            <button class="icon-button" data-move="up" aria-label="Yukarı" title="Yukarı">▲</button>
+            <button class="icon-button spacer" aria-hidden="true" tabindex="-1"></button>
+            <button class="icon-button" data-move="left" aria-label="Sol" title="Sol">◀</button>
+            <button class="icon-button" data-move="down" aria-label="Aşağı" title="Aşağı">▼</button>
+            <button class="icon-button" data-move="right" aria-label="Sağ" title="Sağ">▶</button>
+          </div>
+          <div class="dpad-meta">
+            <span>Hareket · WASD / Oklar</span>
+            <span><strong>E / Boşluk</strong> · Durak Kartı</span>
+          </div>
+          <button id="interactButton" class="action-button" type="button">Durak Kartı ▸</button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Oyun bilgileri">
+        <section class="panel meter-band" aria-label="Toplumsal göstergeler">
+          <div class="panel-label">
+            <span class="num">I</span>
+            <span class="ornament">—</span>
+            Toplumsal Göstergeler
+            <span class="ornament">—</span>
+          </div>
+          <div class="meter">
+            <div class="meter-head">
+              <span class="name">Toplum Morali</span>
+              <span class="value" id="moraleValue">52</span>
+            </div>
+            <div class="meter-track"><span id="moraleBar"></span></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head">
+              <span class="name">Kaynak Dengesi</span>
+              <span class="value" id="resourceValue">48</span>
+            </div>
+            <div class="meter-track"><span id="resourceBar"></span></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head">
+              <span class="name">Diplomatik Gerilim</span>
+              <span class="value" id="tensionValue">58</span>
+            </div>
+            <div class="meter-track danger"><span id="tensionBar"></span></div>
+          </div>
+        </section>
+
+        <section class="panel hint-panel">
+          <div class="panel-label">
+            <span class="num">II</span>
+            <span class="ornament">—</span>
+            Saha Talimatı
+            <span class="ornament">—</span>
+          </div>
+          <h2>Durakları Gez</h2>
+          <p class="lede">Haritadaki kırmızı işaretlere yaklaş. Durak Kartı düğmesiyle açılır tarih kartını incele; saha tarihçisi günlüğüne notu kendisi yazar. Her not toplum, kaynak ve gerilim sütunlarına yansır.</p>
+        </section>
+
+        <section class="panel timeline-panel">
+          <div class="panel-label">
+            <span class="num">III</span>
+            <span class="ornament">—</span>
+            Zaman Çizelgesi
+            <span class="ornament">—</span>
+          </div>
+          <div class="timeline-scroll">
+            <ol id="timelineList"></ol>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <dialog id="eventDialog" class="card-dialog">
+      <form method="dialog" class="event-panel" aria-live="polite">
+        <button class="close-button" value="close" aria-label="Kartı kapat" title="Kartı kapat" type="submit">×</button>
+        <span id="cardDate" class="date-tag">Başlangıç</span>
+        <h2 id="cardTitle">Haritaya Çık</h2>
+        <figure id="cardInfographic" class="card-infographic" hidden>
+          <img id="cardInfographicImg" alt="" />
+          <figcaption class="card-infographic-tag">İnfografik · Saha Notu</figcaption>
+        </figure>
+        <p id="cardText">
+          Saha tarihçisiyle durakları ziyaret et. Her kart savaşın bir yönünü anlatır ve kararın sonuç ekranına yansır.
+        </p>
+        <div id="choiceList" class="choice-list"></div>
+      </form>
+    </dialog>
+
+    <dialog id="resultDialog" class="result-dialog">
+      <form method="dialog">
+        <span class="date-tag">Değerlendirme · Final</span>
+        <h2 id="resultTitle">Görev Tamamlandı</h2>
+        <p id="resultText"></p>
+        <div id="resultStats" class="result-stats"></div>
+        <div class="dialog-actions">
+          <button id="restartButton" class="action-button" value="restart" type="button">Yeniden Oyna</button>
+          <button class="ghost-button" value="close">Kapat</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Audio assets -->
+    <audio id="ambientAudio" src="public/assets/audio/ambient.mp3" loop preload="auto"></audio>
+
+    <script src="game.js"></script>
+  </body>
+</html>
